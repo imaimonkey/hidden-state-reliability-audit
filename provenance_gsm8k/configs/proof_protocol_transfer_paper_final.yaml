@@ -1,0 +1,8 @@
+core_protocol: provenance_gsm8k/configs/proof_protocol_zeroshot_paper_final.yaml
+seed: 42
+threshold_quantile: 0.65
+output_dir: results/proof_zs_paper_final_transfer
+
+notes:
+  - "Paper-final transfer suite uses full-benchmark zero-shot paper-final runs."
+  - "Transfer stays outside the core final wrapper and should be launched explicitly after the core matrix completes."

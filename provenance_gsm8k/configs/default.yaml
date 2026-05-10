@@ -1,0 +1,94 @@
+seed: 42
+
+paths:
+  outputs_root: provenance_gsm8k/outputs/runs
+  run_name: auto
+
+dataset:
+  name: openai/gsm8k
+  config: main
+  split: test
+  limit: 1000
+  num_shards: 1
+  shard_idx: 0
+  question_field: question
+  answer_field: answer
+
+model:
+  model_path: meta-llama/Meta-Llama-3.1-8B-Instruct
+  hf_token: null
+  dtype: auto
+  trust_remote_code: true
+
+prompt:
+  style: cot
+  use_fewshot: false
+  anchor_phrase: "Therefore, the answer is "
+  require_anchor_phrase: true
+
+collect:
+  enabled: true
+  max_new_tokens: 256
+  do_sample: false
+  temperature: 0.0
+  top_p: 1.0
+  top_k: 50
+  include_mid_anchor: true
+  save_topk_logits: 0
+  hidden_dtype: float16
+  auto_layers_count: 3
+  layer_indices: []
+  log_every: 20
+  fallback_on_oom: true
+
+decompose:
+  enabled: true
+  anchor: final
+  pca_mode: standard
+  pca_k: 16
+  pca_standardize: true
+  residualize_scalar_keys: [s1_margin_final, s2_entropy_final, s3_answer_prob_final]
+  residualize_include_quadratic: true
+  residualize_include_interactions: true
+  residualize_l2: 0.0001
+  supervised_target: correct
+  scalar_key_for_split: s1_margin_final
+  split_bins: 20
+  test_size: 0.25
+
+analysis:
+  enabled: true
+  scalar_keys: [s1_margin_final, s2_entropy_final]
+  quantile_bins: 60
+  min_bin_size: 20
+  cluster_k: 3
+  bootstrap_iters: 300
+  permutation_iters: 300
+  pi_source: pca
+  top_bin_examples: 5
+
+predictive:
+  enabled: true
+  scalar_keys: [s1_margin_final, s2_entropy_final, s3_answer_prob_final]
+  split_bins: 20
+  test_size: 0.25
+  ece_bins: 15
+  crossfit_folds: 4
+
+decode:
+  enabled: true
+  eval_limit: 500
+  threshold_quantile: 0.65
+  trigger_samples: 3
+  always_sc_samples: 3
+  base_temperature: 0.0
+  trigger_temperature: 0.7
+  max_new_tokens: 256
+  top_p: 1.0
+  top_k: 50
+
+execution:
+  run_collect: true
+  run_decompose: true
+  run_analysis: true
+  run_decode: true

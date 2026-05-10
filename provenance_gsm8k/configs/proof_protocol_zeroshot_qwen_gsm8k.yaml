@@ -1,0 +1,41 @@
+matrix:
+  regimes:
+    zeroshot: provenance_gsm8k/configs/zeroshot.yaml
+  seeds: [11, 22, 42]
+  models:
+    - Qwen/Qwen2.5-7B-Instruct
+  datasets:
+    - name: openai/gsm8k
+      config: main
+      split: test
+      limit: 1000
+      question_field: question
+      answer_field: answer
+
+requirements:
+  completeness:
+    required_artifacts:
+      - collect_summary.json
+      - within_bin.json
+      - predictive_models.json
+      - decode_ablation.json
+  predictive:
+    min_auc_gain: 0.02
+    min_accuracy_gain: 0.01
+  within_bin:
+    min_delta_acc_mean: 0.10
+  decode:
+    required_scalar_baselines:
+      - trigger_sc_scalar_margin
+      - trigger_sc_scalar_entropy
+    min_gain_over_baseline: 0.01
+    min_gain_over_best_scalar: 0.005
+    max_avg_calls_ratio_vs_always_sc: 0.70
+  robustness:
+    min_seeds_per_regime: 3
+    min_models: 1
+    min_datasets: 1
+
+notes:
+  - "Execution slice for the zero-shot paper protocol."
+  - "This file exists only to launch the Qwen/GSM8K missing runs."

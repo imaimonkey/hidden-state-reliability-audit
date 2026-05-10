@@ -1,0 +1,10 @@
+core_protocol: provenance_gsm8k/configs/proof_protocol_maintrack_core.yaml
+seed: 42
+threshold_quantile: 0.65
+output_dir: results/proof_maintrack_transfer
+
+notes:
+  - "Canonical main-track transfer suite uses the GSM8K + MATH-500 core matrix."
+  - "Dataset transfer is GSM8K<->MATH-500 for each model."
+  - "Model transfer is Llama<->Qwen within each dataset."
+  - "Frozen transfer is the main interest; boundary SVAMP transfer is optional appendix follow-up."

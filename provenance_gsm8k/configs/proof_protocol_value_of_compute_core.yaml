@@ -1,0 +1,64 @@
+matrix:
+  regimes:
+    zeroshot: provenance_gsm8k/configs/zeroshot_value_of_compute.yaml
+  seeds: [11, 22, 42]
+  models:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+    - Qwen/Qwen2.5-7B-Instruct
+  datasets:
+    - name: openai/gsm8k
+      config: main
+      split: test
+      limit: 0
+      question_field: question
+      answer_field: answer
+    - name: math-ai/math500
+      config: null
+      split: test
+      limit: 0
+      question_field: problem
+      answer_field: answer
+
+requirements:
+  completeness:
+    required_artifacts:
+      - collect_summary.json
+      - within_bin.json
+      - predictive_models.json
+      - predictive_sweep.json
+      - predictive_bootstrap.json
+      - decode_ablation.json
+      - router_models_summary.json
+      - budget_sweep.json
+      - risk_coverage.json
+      - selective_frontier.csv
+      - mechanistic_summary.json
+      - error_taxonomy.json
+      - run_trace_summary.json
+      - pipeline_timing.json
+      - decode_trace.jsonl
+      - compute_value_summary.json
+      - compute_value_trace.jsonl
+      - compute_value_frontier.json
+  compute_value:
+    primary_budget: 7
+    min_auc_gain_over_scalar: 0.02
+    min_gain_over_baseline: 0.01
+    min_gain_over_best_scalar: 0.005
+    max_avg_calls_ratio_vs_always_sc: 0.80
+    min_positive_utility_rate: 0.03
+    min_pass_fraction: 0.80
+  robustness:
+    min_seeds_per_regime: 3
+    min_models: 2
+    min_datasets: 2
+
+outputs:
+  setup_output_dir: results/proof_setup_value_of_compute_core
+  report_output_dir: results/proof_value_of_compute_core
+  config_out_dir: results/proof_value_of_compute_core/configs
+  manifest_path: results/proof_value_of_compute_core/matrix_manifest.json
+
+notes:
+  - "Canonical value-of-compute pivot matrix: zero-shot GSM8K plus MATH-500 with longer self-consistency budgets."
+  - "Main question is whether hidden provenance predicts when extra reasoning is worth paying for."

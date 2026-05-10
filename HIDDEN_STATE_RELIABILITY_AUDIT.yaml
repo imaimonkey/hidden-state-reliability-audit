@@ -1,0 +1,32 @@
+experiment_name: hidden_state_reliability_audit_v1
+paper_framing: evaluation-and-critique of hidden-state reliability claims under matched-scalar, matched-budget, and frozen-transfer controls
+
+claim_center:
+  primary: Many apparent hidden-state reliability gains weaken under stricter controls.
+  secondary: Observational hidden-state signal may survive even when operational routing advantage does not.
+  non_claim: This project does not introduce a new hidden-state routing method.
+
+scope:
+  regime: zeroshot_only
+  models:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+    - Qwen/Qwen2.5-7B-Instruct
+  seeds: [11, 22, 42]
+  datasets:
+    - openai/gsm8k
+    - math-ai/math500
+
+controls:
+  scalar_matching: required
+  matched_compute_budget: required
+  frozen_transfer: required
+  strongest_hidden_baseline: hidden_probe
+
+canonical_protocols:
+  core: provenance_gsm8k/configs/proof_protocol_reliability_audit_core.yaml
+  transfer: provenance_gsm8k/configs/proof_protocol_reliability_audit_transfer.yaml
+
+outputs:
+  core: results/reliability_audit/core
+  transfer: results/reliability_audit/transfer
+  report: results/reliability_audit/report

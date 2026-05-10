@@ -1,0 +1,40 @@
+matrix:
+  regimes:
+    zeroshot: provenance_gsm8k/configs/zeroshot_maintrack_boundary_svamp.yaml
+  seeds: [11, 22, 42]
+  models:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+    - Qwen/Qwen2.5-7B-Instruct
+  datasets:
+    - name: ChilleD/SVAMP
+      config: null
+      split: test
+      limit: 0
+      question_field: question_concat
+      answer_field: Answer
+
+requirements:
+  completeness:
+    required_artifacts:
+      - collect_summary.json
+      - within_bin.json
+      - predictive_models.json
+      - predictive_sweep.json
+      - predictive_bootstrap.json
+      - decode_ablation.json
+      - router_models_summary.json
+      - budget_sweep.json
+      - risk_coverage.json
+      - selective_frontier.csv
+      - mechanistic_summary.json
+      - error_taxonomy.json
+      - run_trace_summary.json
+      - pipeline_timing.json
+      - decode_trace.jsonl
+
+outputs:
+  report_output_dir: results/proof_maintrack_boundary
+
+notes:
+  - "Boundary-only matrix: SVAMP stays appendix/sensitivity and is not part of the main-track gate."
+  - "Use submission_standard_pca for SVAMP because residualized PCA removed useful signal there."

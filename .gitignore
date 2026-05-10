@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Local/cache artifacts
+.cache/
+.ipynb_checkpoints/
+
+# Runtime outputs
+logs/
+results/
+provenance_gsm8k/outputs/
+
+# Large/generated experiment payloads
+*.pkl
+*.pt
+*.pth
+*.safetensors
+
+# OS/editor noise
+.DS_Store
+*~

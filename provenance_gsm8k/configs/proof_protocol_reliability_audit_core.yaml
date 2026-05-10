@@ -1,0 +1,59 @@
+matrix:
+  regimes:
+    zeroshot: provenance_gsm8k/configs/zeroshot_reliability_audit.yaml
+  seeds: [11, 22, 42]
+  models:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+    - Qwen/Qwen2.5-7B-Instruct
+  datasets:
+    - name: openai/gsm8k
+      config: main
+      split: test
+      limit: 0
+      question_field: question
+      answer_field: answer
+    - name: math-ai/math500
+      config: null
+      split: test
+      limit: 0
+      question_field: problem
+      answer_field: answer
+
+requirements:
+  completeness:
+    required_artifacts:
+      - collect_summary.json
+      - within_bin.json
+      - predictive_models.json
+      - predictive_sweep.json
+      - predictive_bootstrap.json
+      - decode_ablation.json
+      - router_models_summary.json
+      - budget_sweep.json
+      - risk_coverage.json
+      - selective_frontier.csv
+      - mechanistic_summary.json
+      - error_taxonomy.json
+      - run_trace_summary.json
+      - pipeline_timing.json
+      - decode_trace.jsonl
+
+audit_targets:
+  min_predictive_auc_gain: 0.02
+  min_predictive_accuracy_gain: 0.01
+  min_within_bin_delta_acc_mean: 0.10
+  min_decode_gain_over_baseline: 0.01
+  min_decode_gain_over_best_scalar: 0.005
+  max_avg_calls_ratio_vs_always_sc: 0.70
+  transfer_min_predictive_auc_gain_over_scalar: 0.0
+  transfer_min_routing_gain_over_best_scalar: 0.0
+
+outputs:
+  setup_output_dir: results/reliability_audit/core/setup
+  report_output_dir: results/reliability_audit/core/proof_report
+  config_out_dir: results/reliability_audit/core/configs
+  manifest_path: results/reliability_audit/core/matrix_manifest.json
+
+notes:
+  - "Standalone audit core matrix for evaluating hidden-state reliability claims."
+  - "The goal is not to prove novelty but to measure which claims survive strict controls."

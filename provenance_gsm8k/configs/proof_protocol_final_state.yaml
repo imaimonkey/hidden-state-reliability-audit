@@ -1,0 +1,71 @@
+matrix:
+  regimes:
+    zeroshot:
+      config: provenance_gsm8k/configs/zeroshot_paper_final.yaml
+      datasets: [openai/gsm8k]
+    submission_standard_pca:
+      config: provenance_gsm8k/configs/zeroshot_submission_standard_pca.yaml
+      datasets: [ChilleD/SVAMP]
+  seeds: [11, 22, 42]
+  models:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+    - Qwen/Qwen2.5-7B-Instruct
+  datasets:
+    - name: openai/gsm8k
+      config: main
+      split: test
+      limit: 0
+      question_field: question
+      answer_field: answer
+    - name: ChilleD/SVAMP
+      config: null
+      split: test
+      limit: 0
+      question_field: question_concat
+      answer_field: Answer
+
+requirements:
+  completeness:
+    required_artifacts:
+      - collect_summary.json
+      - within_bin.json
+      - predictive_models.json
+      - predictive_sweep.json
+      - predictive_bootstrap.json
+      - decode_ablation.json
+      - router_models_summary.json
+      - budget_sweep.json
+      - risk_coverage.json
+      - selective_frontier.csv
+      - mechanistic_summary.json
+      - error_taxonomy.json
+      - run_trace_summary.json
+      - pipeline_timing.json
+      - decode_trace.jsonl
+  predictive:
+    min_auc_gain: 0.02
+    min_accuracy_gain: 0.01
+    min_pass_fraction: 0.80
+    max_negative_auc_gain: -0.01
+    max_negative_accuracy_gain: -0.01
+  within_bin:
+    min_delta_acc_mean: 0.10
+  decode:
+    required_scalar_baselines:
+      - trigger_sc_scalar_margin
+      - trigger_sc_scalar_entropy
+    min_gain_over_baseline: 0.01
+    min_gain_over_best_scalar: 0.005
+    max_avg_calls_ratio_vs_always_sc: 0.70
+  robustness:
+    min_seeds_per_regime: 3
+    min_models: 2
+    min_datasets: 2
+
+outputs:
+  report_output_dir: results/final_state/mixed_matrix
+
+notes:
+  - "Final-state planning matrix: keep the GSM8K core on paper-final residualized PCA."
+  - "Use submission_standard_pca only for the SVAMP boundary slice because scalar residualization removed useful signal there."
+  - "This protocol is for execution planning and bundle assembly, not for broad one-line gating of the mixed package."

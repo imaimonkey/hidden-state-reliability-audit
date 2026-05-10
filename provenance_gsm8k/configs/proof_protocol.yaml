@@ -1,0 +1,55 @@
+matrix:
+  regimes:
+    zeroshot: provenance_gsm8k/configs/zeroshot.yaml
+    fewshot: provenance_gsm8k/configs/fewshot.yaml
+  seeds: [11, 22, 42]
+  models:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+  datasets:
+    - name: openai/gsm8k
+      config: main
+      split: test
+      limit: 1000
+      question_field: question
+      answer_field: answer
+
+requirements:
+  completeness:
+    required_artifacts:
+      - collect_summary.json
+      - within_bin.json
+      - predictive_models.json
+      - decode_ablation.json
+  predictive:
+    min_auc_gain: 0.02
+    min_accuracy_gain: 0.01
+  within_bin:
+    min_delta_acc_mean: 0.10
+  decode:
+    required_scalar_baselines:
+      - trigger_sc_scalar_margin
+      - trigger_sc_scalar_entropy
+    min_gain_over_baseline: 0.01
+    min_gain_over_best_scalar: 0.005
+    max_avg_calls_ratio_vs_always_sc: 0.70
+  robustness:
+    min_seeds_per_regime: 3
+    min_models: 2
+    min_datasets: 2
+
+suggested_extensions:
+  models:
+    - Qwen/Qwen2.5-7B-Instruct
+  datasets:
+    - name: <second_numeric_reasoning_dataset>
+      config: null
+      split: test
+      limit: 1000
+      question_field: question
+      answer_field: answer
+
+notes:
+  - "Current GSM8K zeroshot/fewshot runs are strong support, not proof-complete."
+  - "Matched-compute scalar triggers are required to claim pi(h) matters beyond scalar confidence."
+  - "Three seeds per regime is the minimum stability bar for a paper claim."
+  - "At least one additional model and one additional numeric reasoning benchmark are required before writing 'proven'."

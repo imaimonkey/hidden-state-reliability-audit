@@ -1,0 +1,69 @@
+matrix:
+  regimes:
+    zeroshot: provenance_gsm8k/configs/zeroshot.yaml
+  seeds: [11, 22, 42]
+  models:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+    - Qwen/Qwen2.5-7B-Instruct
+  datasets:
+    - name: openai/gsm8k
+      config: main
+      split: test
+      limit: 1000
+      question_field: question
+      answer_field: answer
+    - name: ChilleD/SVAMP
+      config: null
+      split: test
+      limit: 1000
+      question_field: question_concat
+      answer_field: Answer
+
+requirements:
+  completeness:
+    required_artifacts:
+      - collect_summary.json
+      - within_bin.json
+      - predictive_models.json
+      - predictive_sweep.json
+      - predictive_bootstrap.json
+      - decode_ablation.json
+      - router_models_summary.json
+      - budget_sweep.json
+      - risk_coverage.json
+      - selective_frontier.csv
+      - mechanistic_summary.json
+      - run_trace_summary.json
+      - pipeline_timing.json
+      - decode_trace.jsonl
+  predictive:
+    min_auc_gain: 0.02
+    min_accuracy_gain: 0.01
+    min_pass_fraction: 0.80
+    bootstrap_auc_gain_lower_bound: 0.0
+  within_bin:
+    min_delta_acc_mean: 0.10
+  decode:
+    min_gain_over_best_scalar: 0.005
+    min_cells_beating_best_scalar: 10
+    max_avg_calls_ratio_vs_always_sc: 0.70
+  white_box_control:
+    dominance_margin: 0.005
+    max_hidden_probe_dominance_cells: 9
+  frontier:
+    min_slices_with_provenance_frontier: 3
+  transfer:
+    min_auc_gain_over_scalar: 0.0
+    min_routing_gain_over_best_scalar: 0.0
+  mechanistic:
+    min_exemplars: 10
+
+outputs:
+  core_output_dir: results/proof_zs_longpaper_core
+  transfer_output_dir: results/proof_zs_longpaper_transfer
+  report_output_dir: results/longpaper_v1
+
+notes:
+  - "Long-paper scope is zero-shot math only."
+  - "Main claim is same scalar, different provenance."
+  - "Few-shot stays out of the core matrix and can move to appendix later."

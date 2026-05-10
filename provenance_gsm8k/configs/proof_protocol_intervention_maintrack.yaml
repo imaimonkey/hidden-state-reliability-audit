@@ -1,0 +1,40 @@
+core_protocol: provenance_gsm8k/configs/proof_protocol_maintrack_core.yaml
+output_dir: results/proof_maintrack_intervention
+threshold_quantile: 0.65
+scale: 1.0
+max_new_tokens: 64
+
+selection:
+  models:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+    - Qwen/Qwen2.5-7B-Instruct
+  datasets:
+    - openai/gsm8k
+    - math-ai/math500
+  seeds: [11, 22, 42]
+  max_samples_per_bin: 6
+
+matched_scalar_bins:
+  scalar_keys:
+    - s1_margin_final
+    - s2_entropy_final
+    - s3_answer_prob_final
+  n_bins: 20
+
+directions:
+  primary:
+    - provenance_positive
+    - provenance_negative
+  controls:
+    - random_direction
+    - shuffled_label_direction
+    - same_norm_non_provenance_direction
+
+required_artifacts:
+  - intervention_summary.json
+  - intervention_curves.json
+  - intervention_examples.jsonl
+
+notes:
+  - "This protocol defines the canonical causal intervention suite for the final main-track package."
+  - "A dedicated intervention runner still needs to be implemented before this protocol becomes executable."

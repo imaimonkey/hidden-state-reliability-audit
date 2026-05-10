@@ -1,0 +1,68 @@
+matrix:
+  regimes:
+    zeroshot: provenance_gsm8k/configs/zeroshot_maintrack_final.yaml
+  seeds: [11, 22, 42]
+  models:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+    - Qwen/Qwen2.5-7B-Instruct
+  datasets:
+    - name: openai/gsm8k
+      config: main
+      split: test
+      limit: 0
+      question_field: question
+      answer_field: answer
+    - name: math-ai/math500
+      config: null
+      split: test
+      limit: 0
+      question_field: problem
+      answer_field: answer
+
+requirements:
+  completeness:
+    required_artifacts:
+      - collect_summary.json
+      - within_bin.json
+      - predictive_models.json
+      - predictive_sweep.json
+      - predictive_bootstrap.json
+      - decode_ablation.json
+      - router_models_summary.json
+      - budget_sweep.json
+      - risk_coverage.json
+      - selective_frontier.csv
+      - mechanistic_summary.json
+      - error_taxonomy.json
+      - run_trace_summary.json
+      - pipeline_timing.json
+      - decode_trace.jsonl
+  predictive:
+    min_auc_gain: 0.02
+    min_accuracy_gain: 0.01
+    min_pass_fraction: 0.80
+    max_negative_auc_gain: -0.01
+    max_negative_accuracy_gain: -0.01
+  within_bin:
+    min_delta_acc_mean: 0.10
+  decode:
+    required_scalar_baselines:
+      - trigger_sc_scalar_margin
+      - trigger_sc_scalar_entropy
+      - trigger_sc_scalar_answer_prob
+    min_gain_over_baseline: 0.01
+    min_gain_over_best_scalar: 0.005
+    max_avg_calls_ratio_vs_always_sc: 0.70
+  robustness:
+    min_seeds_per_regime: 3
+    min_models: 2
+    min_datasets: 2
+
+outputs:
+  setup_output_dir: results/proof_setup_maintrack_core
+  report_output_dir: results/proof_maintrack_core
+
+notes:
+  - "Canonical main-track core matrix: GSM8K in-domain plus MATH-500 OOD."
+  - "Scalar-controlled provenance framing stays narrow; do not use this protocol to argue broad hidden-state confidence claims."
+  - "MATH-500 requires symbolic evaluator support and canonical answer confidence before execution should be trusted."

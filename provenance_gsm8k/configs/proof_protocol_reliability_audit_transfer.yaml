@@ -1,0 +1,8 @@
+core_protocol: provenance_gsm8k/configs/proof_protocol_reliability_audit_core.yaml
+seed: 42
+threshold_quantile: 0.65
+output_dir: results/reliability_audit/transfer
+
+notes:
+  - "Frozen transfer is part of the audit package, not an optional appendix."
+  - "Report dataset transfer and model transfer separately."

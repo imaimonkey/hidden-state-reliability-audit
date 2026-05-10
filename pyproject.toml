@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hidden-state-reliability-audit"
+version = "0.1.0"
+description = "Standalone audit project for testing the fragility of hidden-state reliability claims under matched-scalar, matched-budget, and transfer controls"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "accelerate==0.34.2",
+    "datasets==3.6.0",
+    "jinja2>=3.1.0",
+    "matplotlib==3.9.2",
+    "numpy==1.26.4",
+    "PyYAML==6.0.2",
+    "scikit-learn==1.5.2",
+    "sympy==1.14.0",
+    "torch==2.1.2",
+    "tqdm==4.67.1",
+    "transformers==4.49.0",
+]
+
+[tool.setuptools]
+py-modules = ["gsm_common", "eval_gsm8k_ar"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["provenance_gsm8k*"]

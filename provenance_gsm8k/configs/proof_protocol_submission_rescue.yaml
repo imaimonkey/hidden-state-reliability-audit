@@ -1,0 +1,62 @@
+matrix:
+  regimes:
+    submission_standard_pca: provenance_gsm8k/configs/zeroshot_submission_standard_pca.yaml
+    submission_resid_linear: provenance_gsm8k/configs/zeroshot_submission_resid_linear.yaml
+    submission_resid_qi: provenance_gsm8k/configs/zeroshot_submission_resid_qi.yaml
+  seeds: [11, 22, 42]
+  models:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+    - Qwen/Qwen2.5-7B-Instruct
+  datasets:
+    - name: ChilleD/SVAMP
+      config: null
+      split: test
+      limit: 0
+      question_field: question_concat
+      answer_field: Answer
+
+requirements:
+  completeness:
+    required_artifacts:
+      - collect_summary.json
+      - within_bin.json
+      - predictive_models.json
+      - predictive_sweep.json
+      - predictive_bootstrap.json
+      - decode_ablation.json
+      - router_models_summary.json
+      - budget_sweep.json
+      - risk_coverage.json
+      - selective_frontier.csv
+      - mechanistic_summary.json
+      - error_taxonomy.json
+      - run_trace_summary.json
+      - pipeline_timing.json
+      - decode_trace.jsonl
+  predictive:
+    min_auc_gain: 0.02
+    min_accuracy_gain: 0.01
+    min_pass_fraction: 0.80
+    max_negative_auc_gain: -0.01
+    max_negative_accuracy_gain: -0.01
+  within_bin:
+    min_delta_acc_mean: 0.10
+  decode:
+    required_scalar_baselines:
+      - trigger_sc_scalar_margin
+      - trigger_sc_scalar_entropy
+    min_gain_over_baseline: 0.01
+    min_gain_over_best_scalar: 0.005
+    max_avg_calls_ratio_vs_always_sc: 0.70
+  robustness:
+    min_seeds_per_regime: 3
+    min_models: 2
+    min_datasets: 1
+
+outputs:
+  report_output_dir: results/submission_rescue
+
+notes:
+  - "Submission rescue scope: explain or repair the SVAMP boundary before making a broad core claim."
+  - "Compare standard PCA against scalar-residualized PCA with and without quadratic/interactions."
+  - "If only standard PCA passes, frame scalar control as an analysis control rather than as the representation construction."

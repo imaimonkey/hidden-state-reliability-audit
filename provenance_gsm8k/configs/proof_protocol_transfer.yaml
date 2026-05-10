@@ -1,0 +1,9 @@
+core_protocol: provenance_gsm8k/configs/proof_protocol_zeroshot_longpaper.yaml
+seed: 42
+threshold_quantile: 0.65
+output_dir: results/proof_zs_longpaper_transfer
+
+notes:
+  - "Fixed transfer suite: GSM8K->SVAMP, SVAMP->GSM8K for each model."
+  - "Fixed transfer suite: Llama->Qwen, Qwen->Llama for each dataset."
+  - "Transfer uses existing zero-shot run artifacts and replays routing on target decode traces."

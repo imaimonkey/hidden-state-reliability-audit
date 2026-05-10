@@ -1,0 +1,65 @@
+matrix:
+  regimes:
+    zeroshot: provenance_gsm8k/configs/zeroshot.yaml
+  seeds: [42]
+  models:
+    - meta-llama/Meta-Llama-3.1-8B-Instruct
+    - Qwen/Qwen2.5-7B-Instruct
+  datasets:
+    - name: openai/gsm8k
+      config: main
+      split: test
+      limit: 1000
+      question_field: question
+      answer_field: answer
+    - name: ChilleD/SVAMP
+      config: null
+      split: test
+      limit: 1000
+      question_field: question_concat
+      answer_field: Answer
+
+requirements:
+  completeness:
+    required_artifacts:
+      - collect_summary.json
+      - within_bin.json
+      - predictive_models.json
+      - decode_ablation.json
+  predictive:
+    min_auc_gain: 0.02
+    min_accuracy_gain: 0.01
+    min_pass_fraction: 0.75
+    max_negative_auc_gain: -0.01
+    max_negative_accuracy_gain: -0.01
+  within_bin:
+    min_delta_acc_mean: 0.10
+  decode:
+    required_scalar_baselines:
+      - trigger_sc_scalar_margin
+      - trigger_sc_scalar_entropy
+    min_gain_over_baseline: 0.01
+    min_gain_over_best_scalar: 0.005
+    max_avg_calls_ratio_vs_always_sc: 0.70
+  robustness:
+    min_seeds_per_regime: 1
+    min_models: 2
+    min_datasets: 2
+
+suggested_extensions:
+  models:
+    - Qwen/Qwen2.5-7B-Instruct
+  datasets:
+    - name: ChilleD/SVAMP
+      config: null
+      split: test
+      limit: 1000
+      question_field: question_concat
+      answer_field: Answer
+
+notes:
+  - "Paper-track framing: zero-shot math only."
+  - "Main claim: provenance geometry adds reliability information beyond scalar confidence."
+  - "Full-benchmark runs are deterministic; robustness comes from repeated predictive splits rather than redundant full reruns."
+  - "Few-shot is treated as a boundary condition or appendix, not part of the core claim."
+  - "Report aggregation should consider only protocol-matching runs and prefer the most complete run per protocol key."
